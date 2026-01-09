@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="Menu Viewer - Alpha Asimov">
+    <title>Menu Viewer</title>
+    
+    <link rel="stylesheet" href="./styles.css?v=10.0">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Menu Container -->
+    <div id="menu-container" class="menu-container">
+        <!-- Shop Name Header -->
+        <div id="shop-header" class="shop-header">
+            <h1 id="shop-name"></h1>
+        </div>
+        
+        <!-- Menu Image -->
+        <div id="menu-wrapper" class="menu-wrapper">
+            <img 
+                id="menu-image"
+                class="menu-image"
+                alt="Menu"
+                loading="eager"
+            />
+        </div>
+        
+        <!-- QR Code Section -->
+        <div id="qr-section" class="qr-section">
+            <h2 class="qr-title">QR Code</h2>
+            <div class="qr-wrapper">
+                <img 
+                    id="qr-image"
+                    class="qr-image"
+                    alt="QR Code"
+                    loading="lazy"
+                />
+            </div>
+        </div>
+        
+        <!-- Error Message -->
+        <div id="error-message" class="error-message hidden">
+            <h2>Không tìm thấy Menu</h2>
+            <p>Vui lòng kiểm tra lại đường dẫn</p>
+            <div class="available-shops">
+                <h3>Các cửa hàng có sẵn:</h3>
+                <ul id="shop-list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="./script.js?v=10.0"></script>
+</body>
+</html>

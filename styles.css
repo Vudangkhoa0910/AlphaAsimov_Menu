@@ -1,0 +1,327 @@
+/* ===================================
+   Menu Viewer - Clean & Modern
+   =================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    width: 100%;
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d3436 50%, #636e72 100%);
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* ===================================
+   Loading Screen
+   =================================== */
+
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d3436 50%, #636e72 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.loading-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader {
+    width: 50px;
+    height: 50px;
+    border: 5px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ===================================
+   Menu Container
+   =================================== */
+
+.menu-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    padding-bottom: 40px;
+}
+
+/* ===================================
+   Shop Header
+   =================================== */
+
+.shop-header {
+    width: 100%;
+    max-width: 800px;
+    text-align: center;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.shop-header h1 {
+    color: #ffffff;
+    font-size: 2rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    margin: 0;
+}
+
+/* ===================================
+   Menu Wrapper & Image
+   =================================== */
+
+.menu-wrapper {
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.menu-image {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    transition: opacity 0.5s ease, transform 0.3s ease;
+}
+
+.menu-image:hover {
+    transform: scale(1.02);
+}
+
+/* ===================================
+   QR Code Section
+   =================================== */
+
+.qr-section {
+    width: 100%;
+    max-width: 400px;
+    margin-top: 40px;
+    text-align: center;
+}
+
+.qr-title {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.qr-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.qr-image {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: 8px;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+/* ===================================
+   Error Message
+   =================================== */
+
+.error-message {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    padding: 40px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    margin-top: 50px;
+}
+
+.error-message.hidden {
+    display: none;
+}
+
+.error-message h2 {
+    color: #ff6b6b;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.error-message p {
+    color: #b2bec3;
+    font-size: 1rem;
+    margin-bottom: 30px;
+}
+
+.available-shops {
+    text-align: left;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+}
+
+.available-shops h3 {
+    color: #74b9ff;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.available-shops ul {
+    list-style: none;
+    padding: 0;
+}
+
+.available-shops li {
+    margin-bottom: 10px;
+}
+
+.available-shops a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1rem;
+    padding: 10px 15px;
+    display: block;
+    background: rgba(116, 185, 255, 0.2);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.available-shops a:hover {
+    background: rgba(116, 185, 255, 0.4);
+    transform: translateX(5px);
+}
+
+/* ===================================
+   Responsive Design
+   =================================== */
+
+/* Mobile devices */
+@media (max-width: 768px) {
+    .menu-container {
+        padding: 10px;
+        padding-bottom: 30px;
+    }
+    
+    .shop-header {
+        padding: 15px 10px;
+        margin-bottom: 15px;
+    }
+    
+    .shop-header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .menu-image {
+        border-radius: 8px;
+    }
+    
+    .qr-section {
+        margin-top: 30px;
+        max-width: 280px;
+    }
+    
+    .qr-title {
+        font-size: 1.2rem;
+    }
+    
+    .qr-wrapper {
+        padding: 15px;
+    }
+    
+    .qr-image {
+        max-width: 200px;
+    }
+    
+    .error-message {
+        padding: 30px 15px;
+        margin-top: 30px;
+    }
+    
+    .error-message h2 {
+        font-size: 1.3rem;
+    }
+}
+
+/* Tablets */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .menu-container {
+        padding: 30px;
+    }
+    
+    .menu-wrapper {
+        max-width: 700px;
+    }
+}
+
+/* Desktop */
+@media (min-width: 1025px) {
+    .menu-container {
+        padding: 40px;
+    }
+    
+    .shop-header h1 {
+        font-size: 2.5rem;
+    }
+}
+
+/* Print styles */
+@media print {
+    .loading-screen {
+        display: none !important;
+    }
+    
+    body {
+        background: white;
+    }
+    
+    .menu-container {
+        padding: 0;
+    }
+    
+    .menu-image {
+        box-shadow: none;
+        border-radius: 0;
+    }
+}
